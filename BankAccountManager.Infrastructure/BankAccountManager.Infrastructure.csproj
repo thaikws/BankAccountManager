@@ -11,4 +11,9 @@
     <ProjectReference Include="..\BankAccountManager.Domain\BankAccountManager.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Data\" />
+    <Folder Include="Repos\" />
+  </ItemGroup>
+
 </Project>
