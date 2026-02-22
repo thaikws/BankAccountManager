@@ -28,6 +28,10 @@ namespace BankAccountManager.Infrastructure.Data
                 .HasOne(a => a.User)
                 .WithMany()
                 .HasForeignKey(a => a.UserId);
+
+            modelBuilder.Entity<Account>()
+                .Property(a => a.Balance)
+                .HasPrecision(18, 2);
         }
     }
 }
