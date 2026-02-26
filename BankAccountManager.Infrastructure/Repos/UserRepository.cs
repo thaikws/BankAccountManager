@@ -39,16 +39,15 @@ namespace BankAccountManager.Infrastructure.Repos
             return user;
         }
 
-        public async Task<bool> UpdateUserAsync(int id, string name, string email)
+        public async Task<bool> UpdateUserAsync(User user)
         {
-            var user = await _appDbContext.Users.FindAsync(id);
             if (user == null)
             {
                 return false;
             }
             else
             {
-                user.Update(name, email);
+                _appDbContext.Users.Update(user);
                 await _appDbContext.SaveChangesAsync();
                 return true;
             }     

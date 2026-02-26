@@ -52,7 +52,9 @@ namespace BankAccountManager.Application.Services
             {
                 throw new Exception("User not found");
             }
-            return await _userRepository.UpdateUserAsync(new User(name, email));
+            user.Update(name, email);
+
+            return await _userRepository.UpdateUserAsync(user);
         }
         //Delete user
         public async Task<bool> DeleteUserAsync(int id)

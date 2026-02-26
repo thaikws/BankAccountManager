@@ -41,7 +41,7 @@ namespace BankAccountManager.API.Controllers
 
         // PUT: api/User/{id}
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateUserAsync([FromBody] int id, UpdateUserDto dto)
+        public async Task<IActionResult> UpdateUserAsync([FromRoute] int id,[FromBody] UpdateUserDto dto)
         {
             var updateUser = await _userService.UpdateUserAsync(id, dto.Name, dto.Email);
             return Ok(updateUser);
