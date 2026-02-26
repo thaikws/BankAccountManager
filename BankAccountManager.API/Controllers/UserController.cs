@@ -1,0 +1,58 @@
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using BankAccountManager.Application.Services;
+
+namespace BankAccountManager.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class UserController : ControllerBase
+    {
+        private readonly UserService _userService;
+        public UserController(UserService userService)
+        {
+            _userService = userService;
+        }
+
+        // GET: api/User
+        [HttpGet]
+        public async Task<IActionResult> GetAllUsersAsync()
+        {
+            var users = await _userService.GetAllUsersAsync();
+            return Ok(users);
+        }
+
+        // GET: api/User/{id}
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetUserByIdAsync(int id)
+        {
+            var userById = await _userService.GetUserbyIdAsync(id);
+            return Ok(userById);
+        }
+
+        // POST: api/User
+        [HttpPost]
+        public async Task<IActionResult> AddUserAsync(string name, string email)
+        {
+            var addUser = await _userService.AddUserAsync(name, email);
+            return Ok(addUser);
+        }
+
+        // PUT: api/User/{id}
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateUserAsync(int id, string name, string email)
+        {
+            var updateUser = await _userService.UpdateUserAsync(id, name, email);
+            return Ok(updateUser);
+        }
+
+        // DELETE: api/User/{id}
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteUserAsync(int id)
+        {
+            var deleteUser = await _userService.DeleteUserAsync(id);
+            return Ok(deleteUser);
+        }
+
+    }
+}
