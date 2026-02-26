@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using BankAccountManager.Application.Services;
+using BankAccountManager.Application.DTOs;
 
 namespace BankAccountManager.API.Controllers
 {
@@ -32,17 +33,17 @@ namespace BankAccountManager.API.Controllers
 
         // POST: api/User
         [HttpPost]
-        public async Task<IActionResult> AddUserAsync(string name, string email)
+        public async Task<IActionResult> AddUserAsync([FromBody] CreateUserDto dto)
         {
-            var addUser = await _userService.AddUserAsync(name, email);
+            var addUser = await _userService.AddUserAsync(dto.Name, dto.Email);
             return Ok(addUser);
         }
 
         // PUT: api/User/{id}
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateUserAsync(int id, string name, string email)
+        public async Task<IActionResult> UpdateUserAsync([FromBody] int id, UpdateUserDto dto)
         {
-            var updateUser = await _userService.UpdateUserAsync(id, name, email);
+            var updateUser = await _userService.UpdateUserAsync(id, dto.Name, dto.Email);
             return Ok(updateUser);
         }
 
