@@ -19,5 +19,10 @@ namespace BankAccountManager.Domain.Entities
             Name = name;
             Email = email;
         }
+        public void Update(string name, string email)
+        {
+            Name = name;
+            Email = email;
+        }
     }
 }
